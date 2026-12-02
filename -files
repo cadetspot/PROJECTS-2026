@@ -1,0 +1,70 @@
+[33mcommit 10e9ac25cfea927fcf9515a5670dab72eefb1380[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmember2[m[33m)[m
+Author:     cadetspot <geofreygandalf@gmail.com>
+AuthorDate: Thu Nov 5 13:01:19 2026 +0300
+Commit:     cadetspot <geofreygandalf@gmail.com>
+CommitDate: Thu Nov 5 13:01:19 2026 +0300
+
+    Fix tracking: convert submodule folder to normal directory
+
+D	GRAND7HOMES
+A	GRAND7HOMES/.env.example
+A	GRAND7HOMES/.github/FUNDING.yml
+A	GRAND7HOMES/.gitignore
+A	GRAND7HOMES/.oxlintrc.json
+A	GRAND7HOMES/README.md
+A	GRAND7HOMES/build.ps1
+A	GRAND7HOMES/implementation.md
+A	GRAND7HOMES/index.html
+A	GRAND7HOMES/package-lock.json
+A	GRAND7HOMES/package.json
+A	GRAND7HOMES/public/favicon.svg
+A	GRAND7HOMES/public/icons.svg
+A	GRAND7HOMES/src/App.css
+A	GRAND7HOMES/src/App.jsx
+A	GRAND7HOMES/src/assets/hero.png
+A	GRAND7HOMES/src/assets/react.svg
+A	GRAND7HOMES/src/assets/vite.svg
+A	GRAND7HOMES/src/components/hostel/HostelCard.jsx
+A	GRAND7HOMES/src/components/hostel/HostelGrid.jsx
+A	GRAND7HOMES/src/components/layout/AdminLayout.jsx
+A	GRAND7HOMES/src/components/layout/Footer.jsx
+A	GRAND7HOMES/src/components/layout/Navbar.jsx
+A	GRAND7HOMES/src/components/layout/UserLayout.jsx
+A	GRAND7HOMES/src/components/ui/Badge.jsx
+A	GRAND7HOMES/src/components/ui/Button.jsx
+A	GRAND7HOMES/src/components/ui/Card.jsx
+A	GRAND7HOMES/src/components/ui/Input.jsx
+A	GRAND7HOMES/src/components/ui/Modal.jsx
+A	GRAND7HOMES/src/components/ui/Spinner.jsx
+A	GRAND7HOMES/src/constants/index.js
+A	GRAND7HOMES/src/contexts/AuthContext.jsx
+A	GRAND7HOMES/src/contexts/BookingContext.jsx
+A	GRAND7HOMES/src/contexts/ThemeContext.jsx
+A	GRAND7HOMES/src/docs/git_guide.md
+A	GRAND7HOMES/src/docs/guide.md
+A	GRAND7HOMES/src/index.css
+A	GRAND7HOMES/src/lib/api.js
+A	GRAND7HOMES/src/lib/utils.js
+A	GRAND7HOMES/src/main.jsx
+A	GRAND7HOMES/src/pages/admin/Bookings.jsx
+A	GRAND7HOMES/src/pages/admin/Dashboard.jsx
+A	GRAND7HOMES/src/pages/admin/Hostels.jsx
+A	GRAND7HOMES/src/pages/auth/ForgotPassword.jsx
+A	GRAND7HOMES/src/pages/auth/Login.jsx
+A	GRAND7HOMES/src/pages/auth/Signup.jsx
+A	GRAND7HOMES/src/pages/public/Booking.jsx
+A	GRAND7HOMES/src/pages/public/Checkout.jsx
+A	GRAND7HOMES/src/pages/public/Home.jsx
+A	GRAND7HOMES/src/pages/public/HostelDetail.jsx
+A	GRAND7HOMES/src/pages/public/Hostels.jsx
+A	GRAND7HOMES/src/pages/user/BookingDetail.jsx
+A	GRAND7HOMES/src/pages/user/Bookings.jsx
+A	GRAND7HOMES/src/pages/user/Dashboard.jsx
+A	GRAND7HOMES/src/pages/user/Profile.jsx
+A	GRAND7HOMES/src/pages/user/Reviews.jsx
+A	GRAND7HOMES/src/pages/user/Settings.jsx
+A	GRAND7HOMES/src/pages/user/Wishlist.jsx
+A	GRAND7HOMES/src/services/bookingService.js
+A	GRAND7HOMES/src/services/hostelService.js
+A	GRAND7HOMES/src/services/paymentService.js
+A	GRAND7HOMES/vite.config.js

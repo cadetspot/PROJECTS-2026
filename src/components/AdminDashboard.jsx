@@ -14,6 +14,53 @@ const [recentBookings, setRecentBookings] = useState([]);
 const [loading, setLoading] = useState(true);
 const [error, setError] = useState("");
 const [activeSection, setActiveSection] = useState("Dashboard");
+const [hostels, setHostels] = useState([]);
+const [showHostelForm, setShowHostelForm] = useState(false);
+
+const [hostelForm, setHostelForm] = useState({
+  name: "",
+  location: "",
+  price_per_night: "",
+  total_rooms: "",
+  image_url: "",
+});
+
+const handleAddHostel = async (e) => {
+  e.preventDefault();
+
+  try {
+    const response = await fetch("http://localhost:5000/api/hostels", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(hostelForm),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Failed to add hostel");
+    }
+
+    setHostels((previousHostels) => [...previousHostels, data]);
+
+    setHostelForm({
+      name: "",
+      location: "",
+      price_per_night: "",
+      total_rooms: "",
+      image_url: "",
+    });
+
+    setShowHostelForm(false);
+
+    alert("Hostel added successfully!");
+  } catch (error) {
+    console.error("Error adding hostel:", error);
+    alert(error.message);
+  }
+};
 
 async function loadDashboard() {
 setLoading(true);
@@ -31,6 +78,7 @@ try {
 
   const hostels = await hostelsResponse.json();
   const bookings = await bookingsResponse.json();
+  setHostels(hostels);
   
   setRecentBookings(
   [...bookings].sort(
@@ -282,6 +330,144 @@ Overview of your hostel booking system.
         availability. Management tools will be added in the next steps.
       </p>
       </div>
+      {activeSection === "Manage Hostels" && (
+  <div className="mt-8 rounded-2xl bg-white p-6 shadow-md ring-1 ring-slate-200">
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 className="text-xl font-bold text-slate-900">
+          Manage Hostels
+        </h2>
+        <p className="mt-1 text-sm text-slate-500">
+          View and manage registered hostels.
+        </p>
+      </div>
+
+      <button
+        onClick={() => setShowHostelForm(true)}
+        className="rounded-lg bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700"
+      >
+        + Add Hostel
+      </button>
+    </div>
+
+    <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {hostels.map((hostel) => (
+        <div
+          key={hostel.hostel_id}
+          className="rounded-xl border border-slate-200 p-4"
+        >
+          <h3 className="text-lg font-bold text-slate-900">
+            {hostel.name}
+          </h3>
+
+          <p className="mt-2 text-sm text-slate-600">
+            Location: {hostel.location}
+          </p>
+
+          <p className="mt-2 font-semibold text-blue-700">
+            KSh {Number(hostel.price_per_night).toLocaleString()} / night
+          </p>
+
+          <p className="mt-2 text-sm text-slate-600">
+            Available rooms: {hostel.available_rooms}
+          </p>
+
+          <p className="text-sm text-slate-600">
+            Total rooms: {hostel.total_rooms}
+          </p>
+        </div>
+      ))}
+
+      {showHostelForm && (
+  <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-6">
+    <h3 className="mb-5 text-lg font-bold text-slate-900">
+      Add New Hostel
+    </h3>
+
+    <form
+  onSubmit={handleAddHostel}
+  className="grid gap-4 sm:grid-cols-2"
+>
+
+     <input
+      type="text"
+      placeholder="Hostel Name"
+      value={hostelForm.name}
+      onChange={(e) =>
+        setHostelForm({ ...hostelForm, name: e.target.value })
+      }
+      required
+      className="rounded-lg border p-3"
+    />
+
+      <input
+        type="text"
+        placeholder="Location"
+        value={hostelForm.location}
+        onChange={(e) =>
+          setHostelForm({ ...hostelForm, location: e.target.value })
+        }
+        className="rounded-lg border p-3"
+      />
+
+      <input
+        type="number"
+        placeholder="Price per night (KSh)"
+        value={hostelForm.price_per_night}
+        onChange={(e) =>
+          setHostelForm({ ...hostelForm, price_per_night: e.target.value })
+        }
+        className="rounded-lg border p-3"
+      />
+
+      <input
+        type="number"
+        placeholder="Total rooms"
+        value={hostelForm.total_rooms}
+        onChange={(e) =>
+          setHostelForm({ ...hostelForm, total_rooms: e.target.value })
+        }
+        className="rounded-lg border p-3"
+      />
+      <input
+      type="text"
+        placeholder="Image URL (optional)"
+        value={hostelForm.image_url}
+        onChange={(e) =>
+          setHostelForm({ ...hostelForm, image_url: e.target.value })
+        }
+        className="rounded-lg border p-3 sm:col-span-2"
+      />
+      
+        
+
+      <div className="flex gap-3 sm:col-span-2">
+        <button
+          type="button"
+          onClick={() => setShowHostelForm(false)}
+          className="rounded-lg border px-5 py-2"
+        >
+          Close
+        </button>
+        <button
+        type="submit"
+        className="rounded-lg bg-blue-600 px-5 py-2 text-white hover:bg-blue-700"
+      >
+        Save Hostel
+      </button>
+      </div>
+    </form>
+  </div>
+)}
+
+      {hostels.length === 0 && (
+        <p className="text-slate-500">
+          No hostels found.
+        </p>
+      )}
+    </div>
+  </div>
+)}
     </div>
   </div>
 </section>

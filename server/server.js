@@ -38,6 +38,57 @@ app.get("/api/hostels", async (req, res) => {
     });
   }
 });
+app.post("/api/hostels", async (req, res) => {
+  try {
+    const {
+      name,
+      location,
+      price_per_night,
+      total_rooms,
+      image_url,
+    } = req.body;
+
+    if (
+      !name ||
+      !location ||
+      price_per_night == null ||
+      total_rooms == null
+    ) {
+      return res.status(400).json({
+        error: "Please provide all required hostel details.",
+      });
+    }
+
+    const price = Number(price_per_night);
+    const rooms = Number(total_rooms);
+
+    if (
+      !Number.isFinite(price) ||
+      price < 0 ||
+      !Number.isInteger(rooms) ||
+      rooms < 1
+    ) {
+      return res.status(400).json({
+        error: "Enter a valid price and room quantity.",
+      });
+    }
+
+    const result = await pool.query(
+      `INSERT INTO hostels
+       (name, location, price_per_night, total_rooms, available_rooms, image_url)
+       VALUES ($1, $2, $3, $4, $4, $5)
+       RETURNING *`,
+      [name.trim(), location.trim(), price, rooms, image_url || null]
+    );
+
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.error("Failed to add hostel:", error.message);
+    res.status(500).json({
+      error: "Failed to add hostel.",
+    });
+  }
+});
 
 app.get("/api/health", async (req, res) => {
   try {
